@@ -1,0 +1,798 @@
+{
+  "authored_tank": {
+    "analytic": [
+      {
+        "state": "before",
+        "python": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "hydra": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 0
+      },
+      {
+        "state": "heading",
+        "python": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "hydra": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 2
+      },
+      {
+        "state": "adjusted",
+        "python": [
+          0.0,
+          30.0,
+          0.0
+        ],
+        "hydra": [
+          0.0,
+          30.0,
+          0.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 6
+      },
+      {
+        "state": "midpoint",
+        "python": [
+          0.0,
+          20.0,
+          10.0
+        ],
+        "hydra": [
+          0.0,
+          20.0,
+          10.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 8
+      },
+      {
+        "state": "reset",
+        "python": [
+          0.0,
+          -2.7755575615628914e-16,
+          10.0
+        ],
+        "hydra": [
+          0.0,
+          -2.775557561562891e-16,
+          10.0
+        ],
+        "residual_m": 4.930380657631324e-32,
+        "xform_notices": 12
+      }
+    ],
+    "same_stage_edits": [
+      {
+        "state": "before",
+        "python": [
+          -20.068602161481977,
+          -25.824168790131807,
+          18.421821667812765
+        ],
+        "hydra": [
+          -20.06860216186291,
+          -25.82416879014595,
+          18.4218216679818
+        ],
+        "residual_m": 4.1699206030700405e-10,
+        "xform_notices": 0
+      },
+      {
+        "state": "heading",
+        "python": [
+          -19.933057290501893,
+          27.223789445473813,
+          16.448055060580373
+        ],
+        "hydra": [
+          -19.93305729056305,
+          27.22378944547172,
+          16.44805506069802
+        ],
+        "residual_m": 1.326105736589753e-10,
+        "xform_notices": 2
+      },
+      {
+        "state": "adjusted",
+        "python": [
+          -20.733774822205305,
+          47.20775430320646,
+          16.448055060580373
+        ],
+        "hydra": [
+          -20.73377482199234,
+          47.2077543031985,
+          16.44805506069802
+        ],
+        "residual_m": 2.4342970036049996e-10,
+        "xform_notices": 7
+      }
+    ],
+    "fixed_camera_control": {
+      "measurements": [
+        {
+          "stage": "paris",
+          "native_m": [
+            -20.06860216186291,
+            -25.82416879014595,
+            18.4218216679818
+          ],
+          "python_m": [
+            -20.068602161481977,
+            -25.824168790131807,
+            18.421821667812765
+          ]
+        },
+        {
+          "stage": "paris-east",
+          "native_m": [
+            -23.27147228758004,
+            54.11169064076151,
+            18.4218216679818
+          ],
+          "python_m": [
+            -23.271472287364304,
+            54.111690640769666,
+            18.421821667812765
+          ]
+        }
+      ],
+      "expected_displacement_ecef_m": [
+        -3.202870125717126,
+        79.93585943090741,
+        0.0
+      ],
+      "measured_displacement_ecef_m": [
+        -3.20287012571713,
+        79.93585943090746,
+        0.0
+      ],
+      "displacement_error_m": 4.28195044221665e-14
+    },
+    "terminal_vertices": [
+      {
+        "stage": "paris",
+        "meshes": 16,
+        "vertices": 752,
+        "worst_residual_m": 1.1278401116294757e-07
+      },
+      {
+        "stage": "paris-east",
+        "meshes": 16,
+        "vertices": 752,
+        "worst_residual_m": 1.1262824514559342e-07
+      }
+    ],
+    "rendered": true
+  },
+  "eiffel": {
+    "analytic": [
+      {
+        "state": "before",
+        "python": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "hydra": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 0
+      },
+      {
+        "state": "heading",
+        "python": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "hydra": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 2
+      },
+      {
+        "state": "adjusted",
+        "python": [
+          0.0,
+          30.0,
+          0.0
+        ],
+        "hydra": [
+          0.0,
+          30.0,
+          0.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 6
+      },
+      {
+        "state": "midpoint",
+        "python": [
+          0.0,
+          20.0,
+          10.0
+        ],
+        "hydra": [
+          0.0,
+          20.0,
+          10.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 8
+      },
+      {
+        "state": "reset",
+        "python": [
+          0.0,
+          -2.7755575615628914e-16,
+          10.0
+        ],
+        "hydra": [
+          0.0,
+          -2.775557561562891e-16,
+          10.0
+        ],
+        "residual_m": 4.930380657631324e-32,
+        "xform_notices": 12
+      }
+    ],
+    "same_stage_edits": [
+      {
+        "state": "before",
+        "python": [
+          29.143118030391634,
+          -35.09135443790001,
+          46.41222143918276
+        ],
+        "hydra": [
+          29.14311803081871,
+          -35.09135443789558,
+          46.41222143901353
+        ],
+        "residual_m": 4.594035885448217e-10,
+        "xform_notices": 0
+      },
+      {
+        "state": "heading",
+        "python": [
+          7.315262829884887,
+          9.964838620187948,
+          63.89059167634696
+        ],
+        "hydra": [
+          7.315262829739834,
+          9.96483862019704,
+          63.89059167634565
+        ],
+        "residual_m": 1.4534347882087196e-10,
+        "xform_notices": 2
+      },
+      {
+        "state": "adjusted",
+        "python": [
+          6.514545298181474,
+          29.948803477920592,
+          63.89059167634696
+        ],
+        "hydra": [
+          6.514545298310551,
+          29.94880347792379,
+          63.89059167634565
+        ],
+        "residual_m": 1.291234091050393e-10,
+        "xform_notices": 13
+      }
+    ],
+    "fixed_camera_control": {
+      "measurements": [
+        {
+          "stage": "paris",
+          "native_m": [
+            29.14311803081871,
+            -35.09135443789558,
+            46.41222143901353
+          ],
+          "python_m": [
+            29.143118030391634,
+            -35.09135443790001,
+            46.41222143918276
+          ]
+        },
+        {
+          "stage": "paris-east",
+          "native_m": [
+            25.9402479051016,
+            44.84450499301192,
+            46.41222143901353
+          ],
+          "python_m": [
+            25.940247904509306,
+            44.844504993001465,
+            46.41222143918276
+          ]
+        }
+      ],
+      "expected_displacement_ecef_m": [
+        -3.202870125717126,
+        79.93585943090741,
+        0.0
+      ],
+      "measured_displacement_ecef_m": [
+        -3.2028701257171086,
+        79.9358594309075,
+        0.0
+      ],
+      "displacement_error_m": 8.700635874306622e-14
+    },
+    "terminal_vertices": [
+      {
+        "stage": "paris",
+        "meshes": 3,
+        "vertices": 163416,
+        "worst_residual_m": 5.723847794826944e-08
+      },
+      {
+        "stage": "paris-east",
+        "meshes": 3,
+        "vertices": 163416,
+        "worst_residual_m": 5.7078249309040566e-08
+      }
+    ],
+    "rendered": true
+  },
+  "ordinary_export": {
+    "exported_meshes": 16,
+    "mean_channel_difference_8bit": 0.0,
+    "pixels_different": 0,
+    "total_pixels": 1437000
+  },
+  "boundaries": {
+    "wkt_fixed_point": true,
+    "quoted_whitespace_preserved": true,
+    "blocked_native_result": "hidden with diagnostic; query failed",
+    "selected_default": "geographic coordinate tuple",
+    "height_sources": [
+      "declared",
+      "assumed"
+    ]
+  },
+  "raster": {
+    "area": [
+      2.125,
+      48.875
+    ],
+    "point": [
+      2.0,
+      49.0
+    ]
+  },
+  "evaluation": {
+    "joinville": {
+      "physical_residuals_m": [
+        0.0008669538858722797,
+        0.0012021478391749604
+      ],
+      "scope": "two provider model offsets; IFC geometry not parsed"
+    },
+    "python_proj": "9.5.1",
+    "usd": [
+      0,
+      26,
+      11
+    ],
+    "analytic": [
+      {
+        "state": "before",
+        "python": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "hydra": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 0
+      },
+      {
+        "state": "heading",
+        "python": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "hydra": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 2
+      },
+      {
+        "state": "adjusted",
+        "python": [
+          0.0,
+          30.0,
+          0.0
+        ],
+        "hydra": [
+          0.0,
+          30.0,
+          0.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 6
+      },
+      {
+        "state": "midpoint",
+        "python": [
+          0.0,
+          20.0,
+          10.0
+        ],
+        "hydra": [
+          0.0,
+          20.0,
+          10.0
+        ],
+        "residual_m": 0.0,
+        "xform_notices": 8
+      },
+      {
+        "state": "reset",
+        "python": [
+          0.0,
+          -2.7755575615628914e-16,
+          10.0
+        ],
+        "hydra": [
+          0.0,
+          -2.775557561562891e-16,
+          10.0
+        ],
+        "residual_m": 4.930380657631324e-32,
+        "xform_notices": 12
+      }
+    ],
+    "paris": [
+      {
+        "state": "before",
+        "python": [
+          29.143118030391634,
+          -35.09135443790001,
+          46.41222143918276
+        ],
+        "hydra": [
+          29.14311803081871,
+          -35.09135443789558,
+          46.41222143901353
+        ],
+        "residual_m": 4.594035885448217e-10,
+        "xform_notices": 0
+      },
+      {
+        "state": "heading",
+        "python": [
+          7.315262829884887,
+          9.964838620187948,
+          63.89059167634696
+        ],
+        "hydra": [
+          7.315262829739834,
+          9.96483862019704,
+          63.89059167634565
+        ],
+        "residual_m": 1.4534347882087196e-10,
+        "xform_notices": 2
+      },
+      {
+        "state": "adjusted",
+        "python": [
+          6.514545298181474,
+          29.948803477920592,
+          63.89059167634696
+        ],
+        "hydra": [
+          6.514545298310551,
+          29.94880347792379,
+          63.89059167634565
+        ],
+        "residual_m": 1.291234091050393e-10,
+        "xform_notices": 13
+      }
+    ],
+    "composition": {
+      "shortest_arc": true,
+      "held": true,
+      "ambiguous": "Ambiguous orientation arc within 1e-14 quaternion dot",
+      "blocked": "Unavailable placement vector: /Model/Control.crs:position",
+      "native_instance": true,
+      "reset": true,
+      "nested_same_crs": true
+    },
+    "instances": {
+      "identity_preserves_independent_origin": true,
+      "local_instance_offset_m": 5
+    },
+    "profiles": {
+      "required_through_unloaded_payload": true,
+      "known_none": true,
+      "unqualified_absence": "unknown",
+      "schema_capabilities": [
+        "usd.geospatial.crsResolution.v1"
+      ]
+    },
+    "measurement": {
+      "raw_cf": "Missing or unsupported CF grid mapping association",
+      "declared_cf_samples": 2664,
+      "field_range": [
+        285.00164794921875,
+        310.99981689453125
+      ],
+      "transposed_named_dimensions": true,
+      "railway_original": "Legacy GeoJSON CRS member requires explicit format adaptation",
+      "railway_features": 1473,
+      "railway_vertices": 15822,
+      "first_sample": [
+        [
+          0,
+          0
+        ],
+        {
+          "latitude": -90.0,
+          "longitude": 0.0
+        },
+        288.0
+      ]
+    },
+    "bake": {
+      "checked_vertices": 9,
+      "largest_error_m": 3.905482603983046e-10,
+      "claims_between_samples": false
+    },
+    "providers": [
+      {
+        "site": "France",
+        "from": "04",
+        "to": "03",
+        "points": 59,
+        "target_tolerance_m": 0.02,
+        "max_component_residual_target_units": [
+          7.686950266361237e-05,
+          4.875008016824722e-05,
+          7.854960858821869e-05
+        ],
+        "max_distance_m": 0.00010001435964742176,
+        "status": "pass",
+        "operation": "proj=pipeline step proj=unitconvert xy_in=deg z_in=m xy_out=rad z_out=m step proj=cart ellps=GRS80",
+        "attributed_accuracy_m": 0.0
+      },
+      {
+        "site": "France",
+        "from": "04",
+        "to": "01",
+        "points": 59,
+        "target_tolerance_m": 0.02,
+        "max_component_residual_target_units": [
+          3.4659169614315033e-06,
+          5.375593900680542e-06,
+          4.939355885369423e-05
+        ],
+        "max_distance_m": 4.959288181439404e-05,
+        "status": "pass",
+        "operation": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=vgridshift grids=fr_ign_RAF20.tif multiplier=1 step proj=lcc lat_0=49 lon_0=3 lat_1=48.25 lat_2=49.75 x_0=1700000 y_0=8200000 ellps=GRS80",
+        "attributed_accuracy_m": 0.01
+      },
+      {
+        "site": "France",
+        "from": "04",
+        "to": "02",
+        "points": 59,
+        "target_tolerance_m": 0.02,
+        "max_component_residual_target_units": [
+          4.619639366865158e-05,
+          5.15105202794075e-05,
+          4.939355885369423e-05
+        ],
+        "max_distance_m": 7.319873613864696e-05,
+        "status": "pass",
+        "operation": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=vgridshift grids=fr_ign_RAF20.tif multiplier=1 step proj=lcc lat_0=46.5 lon_0=3 lat_1=49 lat_2=44 x_0=700000 y_0=6600000 ellps=GRS80",
+        "attributed_accuracy_m": 0.01
+      },
+      {
+        "site": "Colorado",
+        "from": "01",
+        "to": "02",
+        "points": 5,
+        "target_tolerance_m": 0.02,
+        "max_component_residual_target_units": [
+          4.421500489115715e-05,
+          4.51086089015007e-05,
+          4.7574076234013774e-05
+        ],
+        "max_distance_m": 2.1209033877160324e-05,
+        "status": "pass",
+        "operation": "proj=pipeline step proj=unitconvert xy_in=deg z_in=us-ft xy_out=rad z_out=m step inv proj=vgridshift grids=us_noaa_g2018u0.tif multiplier=1 step proj=unitconvert z_in=m z_out=us-ft step proj=lcc lat_0=37.8333333333333 lon_0=-105.5 lat_1=39.75 lat_2=38.45 x_0=914401.828803658 y_0=304800.609601219 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft",
+        "attributed_accuracy_m": 0.015
+      },
+      {
+        "site": "Colorado",
+        "from": "01",
+        "to": "03",
+        "points": 5,
+        "target_tolerance_m": 0.02,
+        "max_component_residual_target_units": [
+          4.991888999938965e-05,
+          4.967465065419674e-05,
+          4.8490364861208946e-05
+        ],
+        "max_distance_m": 2.1863658340131725e-05,
+        "status": "pass",
+        "operation": "proj=pipeline step proj=unitconvert xy_in=deg z_in=us-ft xy_out=rad z_out=m step inv proj=vgridshift grids=us_noaa_g2018u0.tif multiplier=1 step proj=vertoffset lat_0=39.8981516609137 lon_0=-105.115085298874 dh=0.52899645947227 slope_lat=-18.1964507520283 slope_lon=-11.9499667059649 step proj=unitconvert z_in=m z_out=us-ft step proj=lcc lat_0=37.8333333333333 lon_0=-105.5 lat_1=39.75 lat_2=38.45 x_0=914401.828803658 y_0=304800.609601219 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft step proj=affine xoff=503.925392047801 s11=1.00023104194694 s12=-0.000201263129192391 yoff=-546977.970160075 s21=0.000201263129192391 s22=1.00023104194694",
+        "attributed_accuracy_m": 0.015
+      }
+    ]
+  },
+  "native_provider_queries": [
+    {
+      "site": "France",
+      "from": "04",
+      "to": "03",
+      "status": "pass",
+      "max_distance_m": 0.00010001435964742176,
+      "operation": [
+        "PROJ 9.4.1",
+        "+proj=pipeline +step +proj=unitconvert +xy_in=deg +z_in=m +xy_out=rad +z_out=m +step +proj=cart +ellps=GRS80",
+        "accuracy_m 0"
+      ],
+      "points": 59
+    },
+    {
+      "site": "France",
+      "from": "04",
+      "to": "01",
+      "status": "pass",
+      "max_distance_m": 4.959285165516557e-05,
+      "operation": [
+        "PROJ 9.4.1",
+        "+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +inv +proj=vgridshift +grids=fr_ign_RAF20.tif +multiplier=1 +step +proj=lcc +lat_0=49 +lon_0=3 +lat_1=48.25 +lat_2=49.75 +x_0=1700000 +y_0=8200000 +ellps=GRS80",
+        "accuracy_m 0.01"
+      ],
+      "points": 59
+    },
+    {
+      "site": "France",
+      "from": "04",
+      "to": "02",
+      "status": "pass",
+      "max_distance_m": 7.319873614246979e-05,
+      "operation": [
+        "PROJ 9.4.1",
+        "+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +inv +proj=vgridshift +grids=fr_ign_RAF20.tif +multiplier=1 +step +proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=49 +lat_2=44 +x_0=700000 +y_0=6600000 +ellps=GRS80",
+        "accuracy_m 0.01"
+      ],
+      "points": 59
+    },
+    {
+      "site": "Colorado",
+      "from": "01",
+      "to": "02",
+      "status": "pass",
+      "max_distance_m": 2.1209179119269567e-05,
+      "operation": [
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "PROJ 9.4.1",
+        "+proj=pipeline +step +proj=unitconvert +xy_in=deg +z_in=us-ft +xy_out=rad +z_out=m +step +inv +proj=vgridshift +grids=us_noaa_g2018u0.tif +multiplier=1 +step +proj=unitconvert +z_in=m +z_out=us-ft +step +proj=lcc +lat_0=37.8333333333333 +lon_0=-105.5 +lat_1=39.75 +lat_2=38.45 +x_0=914401.828803658 +y_0=304800.609601219 +ellps=GRS80 +step +proj=unitconvert +xy_in=m +xy_out=us-ft",
+        "accuracy_m 0.015"
+      ],
+      "points": 5
+    },
+    {
+      "site": "Colorado",
+      "from": "01",
+      "to": "03",
+      "status": "pass",
+      "max_distance_m": 2.186370753838387e-05,
+      "operation": [
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "vgridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "vgridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "gridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "vgridshift: could not find required grid(s).",
+        "pipeline: Pipeline: Bad step definition: inv (File not found or invalid)",
+        "PROJ 9.4.1",
+        "+proj=pipeline +step +proj=unitconvert +xy_in=deg +z_in=us-ft +xy_out=rad +z_out=m +step +inv +proj=vgridshift +grids=us_noaa_g2018u0.tif +multiplier=1 +step +proj=vertoffset +lat_0=39.8981516609137 +lon_0=-105.115085298874 +dh=0.52899645947227 +slope_lat=-18.1964507520283 +slope_lon=-11.9499667059649 +step +proj=unitconvert +z_in=m +z_out=us-ft +step +proj=lcc +lat_0=37.8333333333333 +lon_0=-105.5 +lat_1=39.75 +lat_2=38.45 +x_0=914401.828803658 +y_0=304800.609601219 +ellps=GRS80 +step +proj=unitconvert +xy_in=m +xy_out=us-ft +step +proj=affine +xoff=503.925392047801 +s11=1.00023104194694 +s12=-0.000201263129192391 +yoff=-546977.970160075 +s21=0.000201263129192391 +s22=1.00023104194694",
+        "accuracy_m 0.015"
+      ],
+      "points": 5
+    }
+  ],
+  "clip_and_time_offset": {
+    "stage_time": 12,
+    "clip_time": 1,
+    "geocentric_offset_m": [
+      0.0,
+      7.0710678118654755,
+      7.0710678118654755
+    ]
+  },
+  "application_readback": {
+    "prim": "/Cartesian/Origin/Model",
+    "times": [
+      0,
+      2
+    ],
+    "geocentric_m": [
+      [
+        6378137.0,
+        0.0,
+        10.0
+      ],
+      [
+        0.0,
+        6378137.0,
+        10.0
+      ]
+    ],
+    "application": "Ordinary Cartesian export read through omni.usd stage context"
+  }
+}

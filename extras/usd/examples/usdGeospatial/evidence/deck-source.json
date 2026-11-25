@@ -1,0 +1,61 @@
+{
+  "readme_sha256": "3c375b9b8b0096ef95320cd201c03ad79d39a1c08543ec1909fa0f912fff5639",
+  "sections": [
+    {
+      "slide": 1,
+      "section": "What the proposal lets a reader recover",
+      "lead": "Two readers built from the proposal recovered the same model placement, including after an author moved it. That matters when a surveyor revises a water main beside a building. A shared picture shows where they lined up yesterday. Preserving the coordinate system lets the next team place the revision. A known physical displacement exposed a publishing mistake both readers shared.",
+      "image": null,
+      "tableRows": 0
+    },
+    {
+      "slide": 2,
+      "section": "Move the tank. Keep the survey fixed.",
+      "lead": "An author moved the tank 80 metres east with an ordinary USD translation. The camera and ground marks stayed fixed. A Hydra scene index read the geospatial stage and supplied transforms to Storm. A Python reader queried a point on the same tank without rendering it.",
+      "image": "evidence/figures/tank-placement.png",
+      "tableRows": 0
+    },
+    {
+      "slide": 3,
+      "section": "What counts as correct?",
+      "lead": "At the equator and prime meridian, true north follows geocentric +Z and east follows +Y. Start with a point 10 metres forward. Read the point downstream of the filter, change heading on the open stage, then apply an ordinary translation. Both readers must match coordinates known before either ran.",
+      "image": null,
+      "tableRows": 4
+    },
+    {
+      "slide": 4,
+      "section": "Two matching readers can share a mistake",
+      "lead": "Our first edited root layer omitted the original stage units and up axis. Both readers agreed with each other on the result. The known 80 m east displacement exposed the mistake. Preserving the stage conventions fixed the fixture. The proposal already explains the writer's responsibility here.",
+      "image": null,
+      "tableRows": 4
+    },
+    {
+      "slide": 5,
+      "section": "Can a survey team use its own grid?",
+      "lead": "Trimble supplied the same points in several coordinate systems. The reader used the supplied WKT, including Colorado's site calibration and height conversion. Five comparisons met a 2 cm acceptance distance. The two building controls also exercised model orientation before projection.",
+      "image": null,
+      "tableRows": 4
+    },
+    {
+      "slide": 6,
+      "section": "A reader can recover data without drawing it",
+      "lead": "The supplied synthetic temperature array has values but lacks the coordinate declarations needed by the proposed CF association. The reader reports that failure. In a separately declared test copy, it recovered all 2,664 values after the field dimensions were transposed, matching each value to its coordinates by dimension name.",
+      "image": "evidence/figures/measurement.png",
+      "tableRows": 0
+    },
+    {
+      "slide": 7,
+      "section": "How an application knows it needs geospatial support",
+      "lead": "A publisher records a Profiles summary on the entry point. An application opening just the assembly can ask whether it needs geospatial resolution before loading its payload. This run used OpenUSD's ClaimsAPI and profile registry to read that declaration.",
+      "image": null,
+      "tableRows": 4
+    },
+    {
+      "slide": 8,
+      "section": "Where a reviewer can improve the proposal",
+      "lead": "The core placement exercise required no new USD field. The railway example raises a narrower question. Its legacy GeoJSON declares EPSG:4326. The text covers RFC 7946 and excludes legacy data in another CRS. Should a reader accept a redundant legacy declaration when coordinate order and height meaning can be established independently?",
+      "image": null,
+      "tableRows": 4
+    }
+  ]
+}
