@@ -1,0 +1,41 @@
+#usda 1.0
+(
+    "Copyright 2026 NVIDIA CORPORATION & AFFILIATES. Licensed under the OpenUSD LICENSE.txt."
+    subLayers = [@usd/schema.usda@, @usdGeom/schema.usda@]
+)
+def "GLOBAL" (
+    customData = {
+        string libraryName = "usdGeospatial"
+        bool skipCodeGeneration = true
+    }
+) {}
+class CoordinateReferenceSystem "CoordinateReferenceSystem" (
+    inherits = </Typed>
+    doc = "A shareable coordinate reference system."
+) {
+    uniform token crs:wkt
+}
+class "GeospatialCRSBindingAPI" (
+    inherits = </APISchemaBase>
+    customData = {
+        dictionary extraPlugInfo = {
+            string[] impliesCapabilities = ["usd.geospatial.crsResolution.v1"]
+        }
+    }
+) {
+    double3 crs:position
+    double3 crs:orientation = (0, 0, 0)
+}
+class GeospatialDataSource "GeospatialDataSource" (
+    inherits = </Xformable>
+    customData = {
+        dictionary extraPlugInfo = {
+            string[] impliesCapabilities = ["usd.geospatial.crsResolution.v1"]
+        }
+    }
+) {
+    uniform asset data:asset
+    uniform token data:format
+    uniform string data:field
+    uniform string data:coordinateDomain
+}

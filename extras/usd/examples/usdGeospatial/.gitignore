@@ -1,0 +1,5 @@
+__pycache__/
+delivery/node_modules/
+delivery/deck-build/
+build/
+run/

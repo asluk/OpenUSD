@@ -1,0 +1,28 @@
+{
+  "Plugins": [
+    {
+      "Name": "usdGeospatialImaging",
+      "Type": "library",
+      "Root": ".",
+      "ResourcePath": ".",
+      "LibraryPath": "@GEO_LIBRARY@",
+      "Info": {
+        "Types": {
+          "GeoBindingAdapter": {
+            "bases": [
+              "UsdImagingAPISchemaAdapter"
+            ],
+            "apiSchemaName": "GeospatialCRSBindingAPI",
+            "isInternal": true
+          },
+          "GeoPlacementPlugin": {
+            "bases": [
+              "UsdImagingSceneIndexPlugin"
+            ],
+            "isInternal": true
+          }
+        }
+      }
+    }
+  ]
+}

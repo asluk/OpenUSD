@@ -1,0 +1,6 @@
+* text=auto eol=lf
+schema/generatedSchema.usda linguist-generated=true
+evidence/assessment.json linguist-generated=true
+evidence/figures/*.png binary
+delivery/output/*.pdf binary
+delivery/output/*.pptx binary
