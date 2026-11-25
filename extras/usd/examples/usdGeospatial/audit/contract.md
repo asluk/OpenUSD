@@ -1,0 +1,10 @@
+# Acceptance cases fixed before implementation
+
+Authority: wording candidate eca106d49d1563a1fc1502a6a25031188c18504f, compared with shared text 4120379fa12473b54a8f8e11999a1cefa5443614. The provider examples are controls. They do not define behavior.
+
+* Placement and stage axes (§ Geospatial model attitude, Evaluation). At longitude and latitude zero on WGS 84, ellipsoidal height zero, Z up, one metre per unit, local east, north, up map to geocentric +Y,+Z,+X. Subtract numeric origin (6378137,0,0). A local point (0,10,0) must give (0,0,10). Set heading to 90 on the same stage: expect (0,10,0). Add an ordinary post-placement east translation of 20: expect (0,30,0). Compare both readers with these constructed controls within 0.00001 m. Verify that points and authored position remain intact and imaging receives dirtiness.
+* At linear sample midpoint between headings 350 and 10, forward still points north. Between 0 and 180, the midpoint must fail. Held and exact endpoints are defined. Missing or blocked position fails.
+* At Paris, use the model's own source geometry. Capture two Storm views through the scene index with one camera and geocentric output origin at the placement. Independently compute positions before and after a measured author edit. Tolerance 0.001 m for point queries. A visual change alone cannot establish correctness.
+* Provider controls: match by identifier. France geographic 3D to geocentric, and Colorado geographic to projected/vertical and site systems. Compare in metres after converting declared survey feet. Report maximum deviations; target 0.02 m, reflecting rounded tabular inputs. Provider controls may share PROJ lineage.
+* WKT fixed-point spelling must preserve quoted content, numeric value and node order. External measurement association must retain native indices, values, coordinates, mask and time. Profiles summary must survive unloaded payload access. Geographic query angles must never become scene lengths.
+* Trace unexercised clauses individually, distinguish specified behavior from an implementation guess and report conflicting source text. A run is complete only when its evidence and limits are visible.
