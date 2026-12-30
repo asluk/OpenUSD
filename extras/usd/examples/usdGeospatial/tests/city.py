@@ -138,12 +138,26 @@ def run(config, native, table):
     facts["origin_m"] = origin.tolist()
     ecef = convert(4979, 4978, reference[used])
     cases = {}
+    stationary = None
+    original_local = baseline = live = None
     for name, east in [("original", 0.0), ("shifted", 20.0)]:
         s.GetDefaultPrim().GetAttribute("xformOp:translate").Set((east, 0, 0))
         case = out / (name + ".usdc")
         s.GetRootLayer().Export(str(case))
         before = case.read_bytes()
         read = Usd.Stage.Open(str(case))
+        assert UsdGeom.GetStageMetersPerUnit(read) == 1.0
+        assert UsdGeom.GetStageUpAxis(read) == "Z"
+        assert tuple(read.GetDefaultPrim().GetAttribute("crs:position").Get()) == CENTER
+        landmarks = [
+            read.GetPrimAtPath(p).GetAttribute(a).Get()
+            for p, a in [("/Camera", "xformOp:transform"), ("/Survey", "points")]
+        ]
+        assert all(value is not None for value in landmarks)
+        if east:
+            assert landmarks == stationary
+        else:
+            stationary = landmarks
         mesh = UsdGeom.Mesh.Get(read, "/Site/Buildings")
         local = np.asarray(mesh.GetPointsAttr().Get())
         query = resolve(mesh.GetPrim(), local, 4978)
@@ -170,6 +184,10 @@ def run(config, native, table):
             facts["edges"] = verify_edges(config, used, actual, llh)
             baseline = points
             original_local = local.copy()
+            facts["mesh_extent_m"] = [
+                local.min(axis=0).tolist(),
+                local.max(axis=0).tolist(),
+            ]
             bake(read, origin, points, out / "cartesian.usdc")
             env = os.environ.copy()
             env.pop("PXR_PLUGINPATH_NAME", None)

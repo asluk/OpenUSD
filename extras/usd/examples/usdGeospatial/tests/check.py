@@ -143,6 +143,10 @@ if __name__ == "__main__":
             raise RuntimeError((key, process.returncode, process.stderr[-800:]))
         pipeline = process.stderr.strip().splitlines()[-1]
         report.setdefault("native_last_operation", {})[key] = pipeline
+        if key.startswith("Colorado"):
+            assert "us_noaa_g2018u0.tif" in pipeline
+        if key in ("France1", "France2"):
+            assert "fr_ign_RAF20.tif" in pipeline
         if key == "dutch":
             from utrecht import GRIDS
 

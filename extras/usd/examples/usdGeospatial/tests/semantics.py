@@ -30,6 +30,8 @@ def checks(out, native):
     cold = Usd.Stage.Open(str(file), load=Usd.Stage.LoadNone)
     assert dependency(cold.GetDefaultPrim()) == "required"
     assert not cold.GetPrimAtPath("/Assembly/Asset").IsLoaded()
+    cold.Load()
+    assert cold.GetPrimAtPath("/Assembly/Asset/Needle").IsValid()
     empty = Usd.Stage.CreateInMemory()
     root = UsdGeom.Xform.Define(empty, "/Empty").GetPrim()
     publish(root, False)
@@ -43,7 +45,7 @@ def checks(out, native):
         x = mesh(s, "/Site/" + name, pts, [[0, 1, 2]])
         x.AddTranslateOp().Set((0, 3, 0))
         x.SetResetXformStack(reset)
-    b = model(s, "/Site/Independent", (0.0, 0.0, 5.0), s.GetPrimAtPath("/Library"))
+    model(s, "/Site/Independent", (0.0, 0.0, 5.0), s.GetPrimAtPath("/Library"))
     mesh(s, "/Site/Independent/Shape", pts, [[0, 1, 2]])
     origin = np.array([6378137.0, 0, 0])
     file = out / "nested.usda"
@@ -109,6 +111,8 @@ def heights():
     assert cases["4326"]["heightReferenceSource"] == "assumed"
     assert cases["7415"]["heightReferenceSource"] == "declared"
     assert cases["4978"]["heightModel"] == "none"
+    assert cases["4978"]["heightUnit"] == "metre"
+    assert cases["4978"]["heightReference"] is None
     return cases
 
 
@@ -124,6 +128,7 @@ def tower(config, native):
     asset.AddRotateXOp(opSuffix="conform").Set(90)
     asset.AddScaleOp(opSuffix="conform").Set((0.01, 0.01, 0.01))
     counts = []
+    base = None
     for shift in (0.0, 20.0):
         a.GetAttribute("xformOp:translate").Set((shift, 0, 0))
         file = config.out / f"tower{int(shift)}.usda"

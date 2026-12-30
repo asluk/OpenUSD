@@ -143,7 +143,9 @@ def height_info(crs):
     crs = CRS(crs)
     source = "declared"
     if crs.is_geocentric:
-        kind, ref, unit = "none", None, None
+        # The table defines heightUnit as the unit of component three.
+        # No vertical reference exists. This absence needs explicit wording.
+        kind, ref, unit = "none", None, crs.axis_info[2].unit_name
     elif len(crs.axis_info) == 2:
         source, kind, ref = "assumed", "gravityRelated", "EPSG:3855"
         unit = "metre" if crs.is_geographic else crs.axis_info[0].unit_name
