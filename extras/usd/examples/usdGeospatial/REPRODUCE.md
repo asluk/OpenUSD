@@ -1,0 +1,66 @@
+# Run the Utrecht example
+
+The [assessment](README.md) and slides are self-contained. For the interactive map, build the example and run the Utrecht test once. Raw CityJSON, coordinate grids, tile caches and USD outputs are outside Git. The imagery under the model comes from OpenStreetMap as you view it.
+
+## Build and test on Windows
+
+Start in this directory from a Visual Studio x64 developer PowerShell. Use an imaging-enabled OpenUSD SDK with Storm, Python, Profiles and CMake targets available. This branch starts at stock dev `c90657089762f2031ee24a0f253b545c18c53840`. I tested the standalone example against an installed 26.11 SDK, MSVC 14.50, Ninja, Python 3.10 and native PROJ 9.4.1 with TIFF support. The GDAL stack is unnecessary. The example does not modify the parent build.
+
+Use an environment matching the SDK’s Python ABI. Set `USD_ROOT` and `PROJ_ROOT` to installed prefixes (they may be the same). Use the SDK's Python path if it differs from the one below. Avoid mixing PROJ databases. The native executable needs its matching proj.db and DLL. The pyproj wheel supplies a separate PROJ 9.5.1.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$example = (Get-Location).Path
+$build = "$example/build"
+$out = "$build/results"
+$grids = "$build/grids"
+New-Item -ItemType Directory -Force $grids | Out-Null
+$env:PATH = "$env:PROJ_ROOT/bin;$env:USD_ROOT/bin;$env:USD_ROOT/lib;$env:PATH"
+$env:PYTHONPATH = "$env:USD_ROOT/lib/site-packages;$example"
+$env:PROJ_DATA = "$env:PROJ_ROOT/share/proj;$grids"
+$env:PROJ_NETWORK = "OFF"
+$env:PXR_PLUGINPATH_NAME = "$example/schema;$build"
+$env:HD_ENABLE_SCENE_INDEX_EMULATION = "1"
+$env:USDIMAGINGGL_ENGINE_ENABLE_SCENE_INDEX = "1"
+
+python -m pip install numpy==2.2.6 pyproj==3.7.1 mapbox-earcut==2.1.0 tifffile==2025.5.10 netCDF4==1.7.4
+cmake -S . -B $build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$env:USD_ROOT;$env:PROJ_ROOT"
+cmake --build $build --parallel 3
+python tests/check.py --build $build --out $out
+```
+
+The first run needs no external fixtures. It authors the hand-computable control and exercises the imaging plugin, query, invalid input, time sampling, assembly metadata and raster tests. Run Python without optimization so assertions execute. Treat any nonzero exit as a failed run. The codeless schema is already generated. If regenerating it with usdGenSchema, preserve the capability metadata in [plugInfo.json](schema/plugInfo.json).
+
+## Add buildings and the street map
+
+The [3DBAG query](https://api.3dbag.nl/latest/features/collections/pand/items?bbox=135790,455590,136170,455890&limit=100) selects the station area in the Dutch national grid. See [3DBAG attribution](https://docs.3dbag.nl/en/copyright/) and [PROJ grid sources and individual licences](https://cdn.proj.org/). The public API is versioned as latest. A new snapshot may change the rows or vertex order. Compare its hash with [the recorded inputs](evidence/results.json) before claiming an exact replay. The importer expects a single complete page and LoD 2.2 solids.
+
+```powershell
+$city = "$build/city.json"
+Invoke-WebRequest -Uri 'https://api.3dbag.nl/latest/features/collections/pand/items?bbox=135790,455590,136170,455890&limit=100' -OutFile $city
+foreach ($file in 'nl_nsgi_rdtrans2018.tif','nl_nsgi_nlgeo2018.tif') {
+    Invoke-WebRequest -Uri "https://cdn.proj.org/$file" -OutFile "$grids/$file"
+}
+python tests/check.py --build $build --out $out --grids $grids --city $city
+python viewer/view.py $out
+```
+
+Storm needs a working OpenGL context. The viewer uses a loopback server and WebGL. Select **Map only**, **Top view** and **3D view**, then toggle **Move 20 m east**. Drag to pan. Stop the server with Ctrl+C. Tiles load from the [standard OSM service](https://operations.osmfoundation.org/policies/tiles/) for the visible view. Use this for individual interactive inspection. Use an appropriate tile service for production. Attribution stays visible.
+
+The map takes its mesh buffers from `original.bin` and `shifted.bin`. The two USDC stages, corresponding Storm PNGs, fresh Cartesian export, numeric comparisons and a GeoJSON association are written under the result directory. The numeric test runs without map access after input retrieval. Never infer vertical accuracy from the displayed overlay.
+
+## Reproduce additional controls
+
+Append any relevant arguments to the second test invocation. The published result used all five options.
+
+* `--edges boundary.geojson` uses the separately prepared 3DBAG linework in source face order, closed rings, longitude and latitude rounded to ten decimals and ellipsoidal height to four. Without this option the example builds full-precision rings from the source. Both paths exercise the GeoJSON reader. The rounded file explains the small difference in the published comparison.
+* `--originals path/to/samples` uses the [proposal samples](https://github.com/Tamrat-B/OpenUSD-proposals/tree/geospatial-crs-proposal/proposals/geospatial_coordinate_reference_systems/samples) from revision `7c512fccde23ff45b5c21ce656ac162c49b93617`. Keep France and Colorado side by side. Download fr_ign_RAF20.tif, us_noaa_g2018u0.tif and us_nga_egm08_25.tif from the same PROJ service into the grid directory. The last supports the assumed-height control.
+* `--tracks tracks.geojson` checks the public [BGT rail](https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/spoor/items?bbox=5.102,52.086,5.118,52.095&f=json&limit=1000) and [platform](https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/kunstwerkdeel_vlak/items?bbox=5.102,52.086,5.118,52.095&f=json&limit=1000) extract from Kadaster / PDOK. Follow all pages. Retain current L0004 features with status bestaand and no registration end or termination date. Combine 351 train segments (functie trein) and 14 platforms (type perron) without clipping. This fixture asserts the snapshot count. There is no railway input dependency for the 3D workflow.
+* `--climate path/to/grid.nc` takes the synthetic temperature fixture with lat, lon and t2m on (lat, lon) and no declared grid mapping. The test rejects the original and authors a declared copy in the opposite dimension order. Values are synthetic.
+* `--tower path/to/tower.usdz` uses the Y-up centimetre [Eiffel asset by SDC PERFORMANCE](https://sketchfab.com/3d-models/free-la-tour-eiffel-8553f94d06e24cb4b0fde1080f281674). Preserve its licence and attribution. Only numerical evidence is included here.
+
+## Read the code or regenerate the assessment
+
+Start at [the shared inputs](schema/schema.usda), [authoring](author.py), [the Python reader](reader.py) and [Hydra placement](imaging/placement.cpp). [The filter](imaging/filter.cpp) supplies matrices to ordinary imaging consumers. [The probe](imaging/readScene.cpp) reads the final scene index. [The tests](tests/check.py) control accepted distances and gather evidence. Compare the [audit](audit/findings.md) with the current proposal before publishing.
+
+To refresh the figures, capture the viewer's main element in its initial, top, shifted top and map-only states at 1280 × 860 with device scale 1.25. Preserve attribution. Copy the two Storm PNGs and results.json to evidence alongside those four images. Review the numbers and revise README.md. Its sections supply the eight slides, captions, paragraphs and tables. The optional authoring script uses Node, @oai/artifact-tool and the Presentations skill. Set RUNTIME_NODE_MODULES to the runtime modules directory, DECK_SKILL to the skill root and DECK_PYTHON to its Python interpreter with PyMuPDF. Run `node delivery/deck.mjs`. Inspect the renders before publishing. Existing slides and the example itself need none of those presentation tools.

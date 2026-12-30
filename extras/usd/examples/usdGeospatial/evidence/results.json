@@ -1,0 +1,517 @@
+{
+  "control": {
+    "points": [
+      {
+        "expected": [
+          0,
+          0,
+          10
+        ],
+        "hydra": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "query": [
+          0.0,
+          0.0,
+          10.0
+        ]
+      },
+      {
+        "expected": [
+          0,
+          10,
+          0
+        ],
+        "hydra": [
+          0.0,
+          10.000000000000002,
+          -2.220446049250313e-15
+        ],
+        "query": [
+          0.0,
+          10.000000000000002,
+          -1.7763568394002505e-15
+        ]
+      },
+      {
+        "expected": [
+          0,
+          30,
+          0
+        ],
+        "hydra": [
+          0.0,
+          30.0,
+          -2.220446049250313e-15
+        ],
+        "query": [
+          0.0,
+          30.0,
+          -1.7763568394002505e-15
+        ]
+      }
+    ],
+    "notifications": {
+      "heading": 1,
+      "translation": 2
+    }
+  },
+  "semantics": {
+    "profiles": [
+      "required while unloaded",
+      "unknown",
+      "none"
+    ],
+    "child_east_m": 23,
+    "reset_east_m": 3,
+    "independent_up_m": 5,
+    "visible_instances": 1
+  },
+  "measurements": {
+    "track_and_platform_coordinates_2d": 6053,
+    "indexed_3d_coordinates": 65137,
+    "area": [
+      105.0,
+      195.0
+    ],
+    "point": [
+      100.0,
+      200.0
+    ],
+    "declared_cf_values": 2664
+  },
+  "tower": {
+    "meshes": 3,
+    "points": 163416,
+    "cases": [
+      {
+        "max_m": 2.7125426305855927e-09,
+        "components_m": [
+          -1.3944434495982705e-09,
+          -3.451701424683762e-11,
+          -2.3264186133076237e-09
+        ],
+        "at_xyz_m": [
+          1.7597759319469333,
+          0.11142192708211951,
+          1.9598205341026187
+        ]
+      },
+      {
+        "max_m": 2.8622864221459024e-09,
+        "components_m": [
+          -1.6695911320141477e-09,
+          -2.9608315799123375e-11,
+          -2.324709091894306e-09
+        ],
+        "at_xyz_m": [
+          -0.2024829238653183,
+          20.202362521464238,
+          0.5144620817154646
+        ]
+      }
+    ]
+  },
+  "heights": {
+    "4326": {
+      "heightModel": "gravityRelated",
+      "heightReference": "EPSG:3855",
+      "heightUnit": "metre",
+      "heightReferenceSource": "assumed"
+    },
+    "4979": {
+      "heightModel": "ellipsoidal",
+      "heightReference": "WGS 84",
+      "heightUnit": "metre",
+      "heightReferenceSource": "declared"
+    },
+    "7415": {
+      "heightModel": "gravityRelated",
+      "heightReference": "NAP height",
+      "heightUnit": "metre",
+      "heightReferenceSource": "declared"
+    },
+    "4978": {
+      "heightModel": "none",
+      "heightReference": null,
+      "heightUnit": "metre",
+      "heightReferenceSource": "declared"
+    }
+  },
+  "native_last_operation": {
+    "France1": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=vgridshift grids=fr_ign_RAF20.tif multiplier=1 step proj=lcc lat_0=49 lon_0=3 lat_1=48.25 lat_2=49.75 x_0=1700000 y_0=8200000 ellps=GRS80",
+    "France2": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=vgridshift grids=fr_ign_RAF20.tif multiplier=1 step proj=lcc lat_0=46.5 lon_0=3 lat_1=49 lat_2=44 x_0=700000 y_0=6600000 ellps=GRS80",
+    "France3": "proj=pipeline step proj=unitconvert xy_in=deg z_in=m xy_out=rad z_out=m step proj=cart ellps=GRS80",
+    "Colorado2": "proj=pipeline step proj=unitconvert xy_in=deg z_in=us-ft xy_out=rad z_out=m step inv proj=vgridshift grids=us_noaa_g2018u0.tif multiplier=1 step proj=unitconvert z_in=m z_out=us-ft step proj=lcc lat_0=37.8333333333333 lon_0=-105.5 lat_1=39.75 lat_2=38.45 x_0=914401.828803658 y_0=304800.609601219 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft",
+    "Colorado3": "proj=pipeline step proj=unitconvert xy_in=deg z_in=us-ft xy_out=rad z_out=m step inv proj=vgridshift grids=us_noaa_g2018u0.tif multiplier=1 step proj=vertoffset lat_0=39.8981516609137 lon_0=-105.115085298874 dh=0.52899645947227 slope_lat=-18.1964507520283 slope_lon=-11.9499667059649 step proj=unitconvert z_in=m z_out=us-ft step proj=lcc lat_0=37.8333333333333 lon_0=-105.5 lat_1=39.75 lat_2=38.45 x_0=914401.828803658 y_0=304800.609601219 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft step proj=affine xoff=503.925392047801 s11=1.00023104194694 s12=-0.000201263129192391 yoff=-546977.970160075 s21=0.000201263129192391 s22=1.00023104194694",
+    "dutch": "proj=pipeline step inv proj=sterea lat_0=52.1561605555556 lon_0=5.38763888888889 k=0.9999079 x_0=155000 y_0=463000 ellps=bessel step proj=hgridshift grids=nl_nsgi_rdtrans2018.tif step proj=vgridshift grids=nl_nsgi_nlgeo2018.tif multiplier=1 step proj=unitconvert xy_in=rad xy_out=deg"
+  },
+  "survey": {
+    "France1": {
+      "count": 59,
+      "native": {
+        "max_m": 4.959288181439404e-05,
+        "components_m": [
+          3.211433067917824e-06,
+          -3.0687078833580017e-06,
+          -4.939355885369423e-05
+        ],
+        "at_xyz_m": [
+          1661212.413,
+          8180042.38,
+          37.668
+        ]
+      },
+      "query": {
+        "max_m": 4.959288181439404e-05,
+        "components_m": [
+          3.211433067917824e-06,
+          -3.0687078833580017e-06,
+          -4.939355885369423e-05
+        ],
+        "at_xyz_m": [
+          1661212.413,
+          8180042.38,
+          37.668
+        ]
+      },
+      "operation": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=vgridshift grids=fr_ign_RAF20.tif multiplier=1 step proj=lcc lat_0=49 lon_0=3 lat_1=48.25 lat_2=49.75 x_0=1700000 y_0=8200000 ellps=GRS80",
+      "accuracy_m": 0.01,
+      "source_sha256": "4df49af0665a25b6e8b61fd6c9b2002bc6dde4fd627819e3a3d87c45e7edb803"
+    },
+    "France2": {
+      "count": 59,
+      "native": {
+        "max_m": 7.319873613864696e-05,
+        "components_m": [
+          -4.451209679245949e-05,
+          -4.2729079723358154e-05,
+          3.938215277798918e-05
+        ],
+        "at_xyz_m": [
+          661146.156,
+          6857879.0073,
+          37.111
+        ]
+      },
+      "query": {
+        "max_m": 7.319873613864696e-05,
+        "components_m": [
+          -4.451209679245949e-05,
+          -4.2729079723358154e-05,
+          3.938215277798918e-05
+        ],
+        "at_xyz_m": [
+          661146.156,
+          6857879.0073,
+          37.111
+        ]
+      },
+      "operation": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=vgridshift grids=fr_ign_RAF20.tif multiplier=1 step proj=lcc lat_0=46.5 lon_0=3 lat_1=49 lat_2=44 x_0=700000 y_0=6600000 ellps=GRS80",
+      "accuracy_m": 0.01,
+      "source_sha256": "4df49af0665a25b6e8b61fd6c9b2002bc6dde4fd627819e3a3d87c45e7edb803"
+    },
+    "France3": {
+      "count": 59,
+      "native": {
+        "max_m": 0.00010001435964742176,
+        "components_m": [
+          -7.589999586343765e-05,
+          3.4936005249619484e-05,
+          -5.496852099895477e-05
+        ],
+        "at_xyz_m": [
+          4203686.4966,
+          181449.7621,
+          4777441.1438
+        ]
+      },
+      "query": {
+        "max_m": 0.00010001435964742176,
+        "components_m": [
+          -7.589999586343765e-05,
+          3.4936005249619484e-05,
+          -5.496852099895477e-05
+        ],
+        "at_xyz_m": [
+          4203686.4966,
+          181449.7621,
+          4777441.1438
+        ]
+      },
+      "operation": "proj=pipeline step proj=unitconvert xy_in=deg z_in=m xy_out=rad z_out=m step proj=cart ellps=GRS80",
+      "accuracy_m": 0.0,
+      "source_sha256": "4df49af0665a25b6e8b61fd6c9b2002bc6dde4fd627819e3a3d87c45e7edb803"
+    },
+    "Colorado2": {
+      "count": 5,
+      "native": {
+        "max_m": 2.1209024037624772e-05,
+        "components_m": [
+          9.430688805878162e-06,
+          1.2272619642317295e-05,
+          -1.4500607449008385e-05
+        ],
+        "at_xyz_m": [
+          947199.0011887223,
+          533957.0138481077,
+          1665.6385267970534
+        ]
+      },
+      "query": {
+        "max_m": 2.1209024037624772e-05,
+        "components_m": [
+          9.430688805878162e-06,
+          1.2272619642317295e-05,
+          -1.4500607449008385e-05
+        ],
+        "at_xyz_m": [
+          947199.0011887223,
+          533957.0138481077,
+          1665.6385267970534
+        ]
+      },
+      "operation": "proj=pipeline step proj=unitconvert xy_in=deg z_in=us-ft xy_out=rad z_out=m step inv proj=vgridshift grids=us_noaa_g2018u0.tif multiplier=1 step proj=unitconvert z_in=m z_out=us-ft step proj=lcc lat_0=37.8333333333333 lon_0=-105.5 lat_1=39.75 lat_2=38.45 x_0=914401.828803658 y_0=304800.609601219 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft",
+      "accuracy_m": 0.015,
+      "source_sha256": "a2d50f65a3881b8a0c06d18b68736df62789e0185626bf2b069e5ef5fd32b355"
+    },
+    "Colorado3": {
+      "count": 5,
+      "native": {
+        "max_m": 2.1863696336747314e-05,
+        "components_m": [
+          -1.5215366147458553e-05,
+          -1.5140860341489315e-05,
+          -4.15550221077865e-06
+        ],
+        "at_xyz_m": [
+          947708.9789382778,
+          367584.0239573279,
+          1665.8693218186434
+        ]
+      },
+      "query": {
+        "max_m": 2.1863696336747314e-05,
+        "components_m": [
+          -1.5215366147458553e-05,
+          -1.5140860341489315e-05,
+          -4.15550221077865e-06
+        ],
+        "at_xyz_m": [
+          947708.9789382778,
+          367584.0239573279,
+          1665.8693218186434
+        ]
+      },
+      "operation": "proj=pipeline step proj=unitconvert xy_in=deg z_in=us-ft xy_out=rad z_out=m step inv proj=vgridshift grids=us_noaa_g2018u0.tif multiplier=1 step proj=vertoffset lat_0=39.8981516609137 lon_0=-105.115085298874 dh=0.52899645947227 slope_lat=-18.1964507520283 slope_lon=-11.9499667059649 step proj=unitconvert z_in=m z_out=us-ft step proj=lcc lat_0=37.8333333333333 lon_0=-105.5 lat_1=39.75 lat_2=38.45 x_0=914401.828803658 y_0=304800.609601219 ellps=GRS80 step proj=unitconvert xy_in=m xy_out=us-ft step proj=affine xoff=503.925392047801 s11=1.00023104194694 s12=-0.000201263129192391 yoff=-546977.970160075 s21=0.000201263129192391 s22=1.00023104194694",
+      "accuracy_m": 0.015,
+      "source_sha256": "a2d50f65a3881b8a0c06d18b68736df62789e0185626bf2b069e5ef5fd32b355"
+    },
+    "Joinville": {
+      "max_m": 0.0012021478331778073,
+      "components_m": [
+        -0.0008147237822413445,
+        -0.0008839257061481476,
+        7.740637890663038e-06
+      ],
+      "at_xyz_m": [
+        1661125.909,
+        8180056.395,
+        37.42
+      ]
+    }
+  },
+  "utrecht": {
+    "buildings": 51,
+    "solids": 52,
+    "faces": 9947,
+    "triangles": 35468,
+    "input_vertices": 26068,
+    "used_vertices": 17834,
+    "operation": "proj=pipeline step inv proj=sterea lat_0=52.1561605555556 lon_0=5.38763888888889 k=0.9999079 x_0=155000 y_0=463000 ellps=bessel step proj=hgridshift grids=nl_nsgi_rdtrans2018.tif step proj=vgridshift grids=nl_nsgi_nlgeo2018.tif multiplier=1 step proj=unitconvert xy_in=rad xy_out=deg",
+    "accuracy_m": 1.001,
+    "sha256": "4c8cdc66d581e88479cfad91ddcc5e5e75d0c415800f8a88a294455f09d5a5f0",
+    "raw_first": [
+      136092.616,
+      455820.4941,
+      3.126
+    ],
+    "wgs_first": [
+      5.111317599405019,
+      52.09032042127185,
+      46.47777598652366
+    ],
+    "grids": {
+      "nl_nsgi_rdtrans2018.tif": "7653831191b424e715a906468962fc60071cfb71a3186b2a58f098bab8bf41de",
+      "nl_nsgi_nlgeo2018.tif": "f8e32c56bf8940fc3fefbc0e413eb4546633ed598b669c63856cddf8328992c0"
+    },
+    "conversion": {
+      "max_m": 0.0,
+      "components_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "at_xyz_m": [
+        3911448.7807877054,
+        349866.2975280913,
+        5009021.040559413
+      ]
+    },
+    "wrong_height_distance_m": 43.35177598648764,
+    "origin_m": [
+      3911520.441149409,
+      349764.8330503826,
+      5008970.621722988
+    ],
+    "mesh_notifications": {
+      "translation": 2
+    },
+    "edges": {
+      "total": 65137,
+      "matched": 65137,
+      "delta": {
+        "max_m": 5.364261729128849e-05,
+        "components_m": [
+          -2.7979258447885513e-05,
+          3.6181299947202206e-06,
+          -4.562456160783768e-05
+        ],
+        "at_xyz_m": [
+          3911473.7784819356,
+          349583.96555693937,
+          5009132.930068828
+        ]
+      }
+    },
+    "mesh_extent_m": [
+      [
+        -236.66030883789062,
+        -228.9522247314453,
+        -2.51003098487854
+      ],
+      [
+        247.55712890625,
+        261.4402160644531,
+        97.81051635742188
+      ]
+    ],
+    "fresh_export": {
+      "max_m": 1.212682493212339e-05,
+      "components_m": [
+        7.06920400261879e-06,
+        -6.863381713628769e-06,
+        -7.069669663906097e-06
+      ],
+      "at_xyz_m": [
+        3911343.696971197,
+        349933.5052069042,
+        5009101.415980546
+      ]
+    },
+    "edited_vs_reopened": {
+      "max_m": 0.0,
+      "components_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "at_xyz_m": [
+        -73.44163990182462,
+        121.38499820575566,
+        50.41883809458609
+      ]
+    },
+    "mean_edit_enu_m": [
+      19.999999999979615,
+      -2.966002220949062e-11,
+      2.3098482158903615e-11
+    ],
+    "comparisons": {
+      "original": {
+        "hydra": {
+          "max_m": 1.4539619068026945e-05,
+          "components_m": [
+            -1.1463183909654617e-05,
+            -1.0275980457663536e-06,
+            8.884817361831665e-06
+          ],
+          "at_xyz_m": [
+            3911319.876670166,
+            349747.8817440032,
+            5009129.991319326
+          ]
+        },
+        "python": {
+          "max_m": 1.453942535512986e-05,
+          "components_m": [
+            -1.1463649570941925e-05,
+            -1.0277144610881805e-06,
+            8.88388603925705e-06
+          ],
+          "at_xyz_m": [
+            3911319.876670166,
+            349747.8817440032,
+            5009129.991319326
+          ]
+        },
+        "between": {
+          "max_m": 1.0477378964424133e-09,
+          "components_m": [
+            4.656612873077393e-10,
+            1.1641532182693481e-10,
+            9.313225746154785e-10
+          ],
+          "at_xyz_m": [
+            3911448.7807853366,
+            349866.29753011063,
+            5009021.040561082
+          ]
+        }
+      },
+      "shifted": {
+        "hydra": {
+          "max_m": 1.4539619068026945e-05,
+          "components_m": [
+            -1.1463183909654617e-05,
+            -1.0275980457663536e-06,
+            8.884817361831665e-06
+          ],
+          "at_xyz_m": [
+            3911318.095394336,
+            349767.80226248084,
+            5009129.991319326
+          ]
+        },
+        "python": {
+          "max_m": 1.4539421240856579e-05,
+          "components_m": [
+            -1.1463649570941925e-05,
+            -1.027656253427267e-06,
+            8.88388603925705e-06
+          ],
+          "at_xyz_m": [
+            3911318.095394336,
+            349767.80226248084,
+            5009129.991319326
+          ]
+        },
+        "between": {
+          "max_m": 1.3222238854040097e-09,
+          "components_m": [
+            9.313225746154785e-10,
+            1.1641532182693481e-10,
+            9.313225746154785e-10
+          ],
+          "at_xyz_m": [
+            3911446.9995095064,
+            349886.21804858826,
+            5009021.040561082
+          ]
+        }
+      }
+    }
+  }
+}
