@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ruff_cache/
+build/
+delivery/node_modules/
+delivery/tmp/
+delivery/.codex*/

@@ -1,0 +1,20 @@
+{
+    "Plugins": [{
+        "Name": "geospatialImaging",
+        "Type": "library",
+        "Root": ".",
+        "LibraryPath": "@CMAKE_SHARED_MODULE_PREFIX@geospatialImaging@CMAKE_SHARED_MODULE_SUFFIX@",
+        "ResourcePath": ".",
+        "Info": {
+            "Types": {
+                "GeoBindingAdapter": {
+                    "bases": ["UsdImagingAPISchemaAdapter"],
+                    "apiSchemaName": "GeospatialCRSBindingAPI"
+                },
+                "GeoPlacementPlugin": {
+                    "bases": ["UsdImagingSceneIndexPlugin"]
+                }
+            }
+        }
+    }]
+}
