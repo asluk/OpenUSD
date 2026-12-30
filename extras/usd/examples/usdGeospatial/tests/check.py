@@ -103,6 +103,33 @@ def check_control(out):
     return dict(points=points, notifications=changes)
 
 
+def inventory(config):
+    """Separate the original files used by tests from other available samples."""
+    import hashlib
+
+    files = {
+        key: getattr(config, key)
+        for key in ("city", "tracks", "edges", "climate", "tower")
+    }
+    for site, numbers in (("France", range(1, 5)), ("Colorado", range(1, 4))):
+        for number in numbers:
+            for suffix in ("WKT2.txt", "Coordinates.csv"):
+                (path,) = (config.originals / site).glob(f"{number:02}_*{suffix}")
+                files[site + "/" + path.name] = path
+    for grid in (
+        "fr_ign_RAF20.tif",
+        "nl_nsgi_rdtrans2018.tif",
+        "nl_nsgi_nlgeo2018.tif",
+        "us_nga_egm08_25.tif",
+        "us_noaa_g2018u0.tif",
+    ):
+        files["grids/" + grid] = config.grids / grid
+    return {
+        name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for name, path in files.items()
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for key in (
@@ -117,7 +144,19 @@ if __name__ == "__main__":
         "tower",
     ):
         parser.add_argument("--" + key, type=Path, required=key in ("build", "out"))
+    parser.add_argument(
+        "--assessment",
+        action="store_true",
+        help="Require all inputs for a published proposal assessment",
+    )
     config = parser.parse_args()
+    if config.assessment:
+        required = ("grids", "originals", "city", "tracks", "edges", "climate", "tower")
+        missing = [f"--{key}" for key in required if not getattr(config, key)]
+        if missing:
+            parser.error("Incomplete assessment. Missing " + ", ".join(missing))
+        if not __debug__:
+            parser.error("Assessment requires Python assertions")
     config.out.mkdir(parents=True, exist_ok=True)
     if config.grids:
         pyproj.datadir.append_data_dir(str(config.grids))
@@ -168,5 +207,9 @@ if __name__ == "__main__":
         import city
 
         report["utrecht"] = city.run(config, native, table)
+    if config.assessment:
+        report["assessment"] = {"inputs": inventory(config)}
     print("Completed", list(report))
-    (config.out / "results.json").write_text(json.dumps(report, indent=2) + "\n")
+    (config.out / "results.json").write_bytes(
+        (json.dumps(report, indent=2) + "\n").encode()
+    )

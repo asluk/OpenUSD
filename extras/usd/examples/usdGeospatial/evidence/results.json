@@ -513,5 +513,33 @@
         }
       }
     }
+  },
+  "assessment": {
+    "inputs": {
+      "city": "4c8cdc66d581e88479cfad91ddcc5e5e75d0c415800f8a88a294455f09d5a5f0",
+      "tracks": "210f9aa999b91189dd90471ecfb3f2df08c5ebb10f118a3c9d7575b68152d44d",
+      "edges": "82b48276ff500b6b543d01f0149b8e5cc8f2459a4180e4cdc37016e6941838e1",
+      "climate": "025136ab8f2852968e87e58e159cd9167649d84e6ed94501899f7da9c0525c9e",
+      "tower": "6596585290f066c1567f8e3e70a25c87a190a0df6e67028d0249c1764b5a1fcb",
+      "France/01_RGF93v2b_CC49_IGN69_WKT2.txt": "f23a657b6c53f668eee60d8306bd8d44422fc8c06ff1665c242cdb867aefe6e9",
+      "France/01_RGF93v2b_CC49_IGN69_Coordinates.csv": "c062096dc9bb4f3f0b0e2e0daf26fb24516b461974fe442aa422ecf2339db672",
+      "France/02_RGF93v2b_Lambert93_IGN69_WKT2.txt": "7fc9a869b1b5eaf26b549e508c5af215513e550843f23bf1f35fef1a4d517819",
+      "France/02_RGF93v2b_Lambert93_IGN69_Coordinates.csv": "194961025e20fb44a8a1940e01143a124372bba00f3c4f788ba124b872e5e913",
+      "France/03_RGF93v2b_Geocentric_WKT2.txt": "571a3cac4eb3fb580941649dca7d26965772d60a317b217466ddbc80f5144e42",
+      "France/03_RGF93v2b_Geocentric_Coordinates.csv": "359b94a07258e7eedafd3b422078fa0f545ee58769d3e105d410d9614a861fb2",
+      "France/04_RGF93v2b_Geographic3D_WKT2.txt": "08a3d0c2c9ce6525eaca3155c313be805c8e9067b6a41560eb428e819c4bfe05",
+      "France/04_RGF93v2b_Geographic3D_Coordinates.csv": "cf29098896634f254f73519dcaf6674fa0b197ce92333017287c18b4172b5c03",
+      "Colorado/01_NAD83-2011_Geographic3D_WKT2.txt": "564a87cce9458225367f7235af8c17615eaf0f25a6a9d69143b64a8341f72317",
+      "Colorado/01_NAD83-2011_Geographic3D_Coordinates.csv": "d3d1fb2cf302a86348039a39fa9cbd18ad8d0e01a0d9a9b46febcf21bc10031b",
+      "Colorado/02_NAD83-2011_ColoradoCentral_NAVD88_WKT2.txt": "7223312af480611f6089dea506d59f96288f8c9a214347d84c105da07dd23dfe",
+      "Colorado/02_NAD83-2011_ColoradoCentral_NAVD88_Coordinates.csv": "8acb27644409b84300ba0b9380bfe70dcd78c26b1e07e35c792727d80929ad6c",
+      "Colorado/03_Westminster_Site_Calibration_WKT2.txt": "0a788ca9a0b444bbaf9fcc06648eea7de3c4acf53e4eeef42bcb8acd8af44521",
+      "Colorado/03_Westminster_Site_Calibration_Coordinates.csv": "52bebebc5490bc62661fa1c8f8add4d584b5cd70c24cb04ebd6a02d407dd036d",
+      "grids/fr_ign_RAF20.tif": "dc0cc2a38f0ea1029fe72cca3b5b7ed6dfe7e1db2a8d8482b7326ce3d6f25605",
+      "grids/nl_nsgi_rdtrans2018.tif": "7653831191b424e715a906468962fc60071cfb71a3186b2a58f098bab8bf41de",
+      "grids/nl_nsgi_nlgeo2018.tif": "f8e32c56bf8940fc3fefbc0e413eb4546633ed598b669c63856cddf8328992c0",
+      "grids/us_nga_egm08_25.tif": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "grids/us_noaa_g2018u0.tif": "fa9a407ac7ee3f5a3694008e4bcd09ce9cc250452f0c3b11700a4960340abce2"
+    }
   }
 }

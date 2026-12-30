@@ -1,0 +1,13 @@
+{
+  "tower": {
+    "height_m": 2.9999998797192364,
+    "source_up": "Y",
+    "source_metres_per_unit": 0.01,
+    "shift_max_error_m": 2.7419267899438816e-10
+  },
+  "temperature": {
+    "samples": 2664,
+    "minimum": 285.00164794921875,
+    "maximum": 310.99981689453125
+  }
+}
