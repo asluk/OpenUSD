@@ -59,12 +59,13 @@ const sections = md.split(/(?=^#{1,2} )/m).map((section) => {
 const report = JSON.parse(
   await fs.readFile(path.join(root, "evidence/results.json"), "utf8"),
 );
-if (
-  sections.length !== 8 ||
-  report.utrecht.used_vertices !== 17834 ||
-  report.utrecht.edited_vs_reopened.max_m !== 0
-)
-  throw Error("Review the current evidence before publishing.");
+const figures = JSON.parse(
+  await fs.readFile(path.join(root, "evidence/figures.json"), "utf8"),
+);
+const audit = await fs.readFile(path.join(root, "audit/contract.md"), "utf8");
+const revision = audit.match(/revision `([0-9a-f]{40})`/)[1].slice(0, 7);
+const { verifyAssessment } = await import("./verify.mjs");
+verifyAssessment(report, figures, sections);
 const deck = Presentation.create({ slideSize: { width: 1280, height: 720 } });
 const navy = "#102F40",
   teal = "#006D74",
@@ -87,7 +88,7 @@ function style(fontSize, bold = false, color = ink) {
     autoFit: "none",
   };
 }
-const master = deck.masters.add("Utrecht");
+const master = deck.masters.add("Geospatial proposal assessment");
 function page(name, rect, font, cover = false) {
   const layout = deck.layouts.add(name);
   layout.setParentLayoutId(master.id);
@@ -111,7 +112,7 @@ const cover = page(
   style(56, true, white),
   true,
 );
-const regular = page("Evidence", pos(55, 40, 1180, 76), style(42, true, navy));
+const regular = page("Evidence", pos(55, 40, 1180, 76), style(40, true, navy));
 function text(s, name, string, rect, font) {
   const obj = s.shapes.add({
     name,
@@ -135,7 +136,7 @@ async function picture(s, source, left, top, width) {
   });
 }
 const tables = [];
-const credits =
+const mapCredit =
   "Buildings © 3DBAG by tudelft3d and 3DGI (CC BY 4.0), reprojected and coloured. Map © OpenStreetMap contributors.";
 for (const [i, sec] of sections.entries()) {
   const { title, body, rows, images, links } = sec;
@@ -154,19 +155,24 @@ for (const [i, sec] of sections.entries()) {
   if (i === 0) {
     await picture(s, images[0], 535, 128, 720);
     para(0, 55, 378, 450, 242, 25, false, white);
-  } else if (i === 1 || i === 2) {
+  } else if (images[0]?.file === "evidence/tower.png") {
+    await picture(s, images[0], 70, 133, 495);
+    para(0, 614, 140, 594, 161, 25);
+    para(1, 614, 304, 594, 142, 25);
+    para(2, 614, 460, 594, 182, 25, true, teal);
+  } else if (images.length === 1) {
     para(0, 56, 128, 1162, 115, 27);
-    await picture(s, images[0], 56, 248, 640);
+    await picture(s, images[0], 56, 248, 626);
     para(1, 738, 248, 480, 186, 25);
     para(2, 738, 451, 480, 184, 25, true, teal);
-  } else if (i === 3) {
+  } else if (images.length === 2) {
     para(0, 56, 120, 1160, 82, 25);
     for (const [j, item] of images.entries()) {
       const left = 55 + j * 598;
       text(
         s,
         "Caption " + j,
-        j ? "After the edit" : "Original placement",
+        item.alt,
         pos(left, 203, 564, 35),
         style(22, true, teal),
       );
@@ -181,14 +187,14 @@ for (const [i, sec] of sections.entries()) {
         ? [340, 282, 220, 322]
         : rows[0].length === 3
           ? [215, 680, 269]
-          : [535, 629];
+          : [468, 696];
     const t = s.tables.add({
       rows: rows.length,
       columns: columnWidths.length,
       left: 56,
       top: 245,
       width: 1164,
-      height: 255,
+      height: 246,
       columnWidths,
       values: rows,
     });
@@ -207,17 +213,30 @@ for (const [i, sec] of sections.entries()) {
         };
       }),
     );
-    para(1, 56, 539, 1160, 111, 25);
+    para(1, 56, 534, 1160, 119, 25);
   } else {
     para(0, 60, 149, 1090, 129, 30);
     para(1, 60, 320, 1060, 140, 29, true, teal);
     para(2, 60, 499, 1080, 145, 29);
   }
-  const source = images.length
-    ? i === 2
-      ? credits.split(" Map")[0]
-      : credits
-    : "OpenUSD geospatial proposal 7c512fc   /   Utrecht example and test results";
+  const image = images[0]?.file;
+  const source =
+    {
+      "evidence/tower.png":
+        "Eiffel model by SDC PERFORMANCE / Lambo_SC04 (CC BY 4.0). Axes and units converted. Rendered in Storm.",
+      "evidence/temperature.png":
+        "Synthetic temperature field plotted from 2,664 sample locations returned by the coordinate reader.",
+      "evidence/original.png": mapCredit.split(" Map")[0],
+      "evidence/above.png": mapCredit,
+      "evidence/utrecht.png": mapCredit,
+    }[image] ??
+    (links.some((x) => x.endsWith("/samples"))
+      ? "Trimble AECO reference samples © 2026 Trimble Inc. (Apache 2.0)."
+      : rows?.some((row) => row[0].startsWith("Track"))
+        ? "Kadaster / PDOK BGT (CC0), © 3DBAG by tudelft3d and 3DGI (CC BY 4.0) and synthetic GeoTIFF controls."
+        : "OpenUSD geospatial proposal " +
+          revision +
+          "   /   Implementation and test results");
   text(
     s,
     "Sources",
@@ -225,20 +244,32 @@ for (const [i, sec] of sections.entries()) {
     pos(55, 665, 1120, 40),
     style(17, false, i ? grey : white),
   );
-  const bib = ["README.md and evidence/results.json", ...links];
-  if (images.length)
+  const bib = [
+    "README.md and evidence/results.json",
+    "Proposal revision " + revision + "   " + sections[0].links[0],
+    ...links.filter(
+      (l) => l !== sections[0].links[0] && !l.startsWith("delivery/output/"),
+    ),
+  ];
+  if (image?.endsWith("tower.png"))
+    bib.push("https://creativecommons.org/licenses/by/4.0/");
+  if (image?.endsWith("temperature.png")) bib.push("evidence/figures.json");
+  if (source.includes("3DBAG"))
     bib.push(
       "https://docs.3dbag.nl/en/copyright/",
       "https://creativecommons.org/licenses/by/4.0/",
-      "https://www.openstreetmap.org/copyright",
     );
+  if (source.includes("OpenStreetMap"))
+    bib.push("https://www.openstreetmap.org/copyright");
+  if (source.includes("Kadaster"))
+    bib.push("https://api.pdok.nl/kadaster/bgt/ogc/v1/");
   s.speakerNotes.text = makeSpeakerNotesParagraphs({
     cues: [body.at(-1)],
     sources: bib,
   });
 }
 const candidatePath = path.join(tmp, "draft.pptx"),
-  finalPath = path.join(tmp, "Utrecht.pptx");
+  finalPath = path.join(tmp, "Geospatial-assessment.pptx");
 await (await PresentationFile.exportPptx(deck)).save(candidatePath);
 await finalizePresentation({
   workspaceDir: root,
@@ -273,8 +304,12 @@ for (const [i, slide] of saved.slides.items.entries()) {
     new Uint8Array(await png.arrayBuffer()),
   );
 }
-execFileSync(env.DECK_PYTHON, [path.join(dir, "export_pdf.py"), tmp], {
-  stdio: "inherit",
-});
-for (const file of ["Utrecht.pptx", "Utrecht.pdf"])
+execFileSync(
+  env.DECK_PYTHON,
+  [path.join(dir, "export_pdf.py"), tmp, String(sections.length)],
+  {
+    stdio: "inherit",
+  },
+);
+for (const file of ["Geospatial-assessment.pptx", "Geospatial-assessment.pdf"])
   await fs.copyFile(path.join(tmp, file), path.join(out, file));

@@ -9,7 +9,7 @@ import fitz
 
 folder = Path(sys.argv[1])
 with fitz.open() as document:
-    for i in range(1, 9):
+    for i in range(1, int(sys.argv[2]) + 1):
         page = document.new_page(width=960, height=540)
         page.insert_image(page.rect, filename=str(folder / f"slide-{i}.png"))
-    document.save(folder / "Utrecht.pdf", deflate=True)
+    document.save(folder / "Geospatial-assessment.pdf", deflate=True)

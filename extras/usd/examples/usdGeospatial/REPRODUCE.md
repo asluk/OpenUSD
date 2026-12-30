@@ -63,4 +63,18 @@ Append any relevant arguments to the second test invocation. The published resul
 
 Start at [the shared inputs](schema/schema.usda), [authoring](author.py), [the Python reader](reader.py) and [Hydra placement](imaging/placement.cpp). [The filter](imaging/filter.cpp) supplies matrices to ordinary imaging consumers. [The probe](imaging/readScene.cpp) reads the final scene index. [The tests](tests/check.py) control accepted distances and gather evidence. Compare the [audit](audit/findings.md) with the current proposal before publishing.
 
-To refresh the figures, capture the viewer's main element in its initial, top, shifted top and map-only states at 1280 × 860 with device scale 1.25. Preserve attribution. Copy the two Storm PNGs and results.json to evidence alongside those four images. Review the numbers and revise README.md. Its sections supply the eight slides, captions, paragraphs and tables. The optional authoring script uses Node, @oai/artifact-tool and the Presentations skill. Set RUNTIME_NODE_MODULES to the runtime modules directory, DECK_SKILL to the skill root and DECK_PYTHON to its Python interpreter with PyMuPDF. Run `node delivery/deck.mjs`. Inspect the renders before publishing. Existing slides and the example itself need none of those presentation tools.
+## Publish a proposal assessment
+
+The smaller runs above do not publish an assessment. For a complete evaluation, set the input variables below to the corresponding local paths. Use a new results directory for each run. This example includes the seven Trimble WKT and coordinate pairs used for the control comparisons. The two epoch-specific pairs and the Westminster LandXML are outside this test. The other inputs each exercise a separate workflow.
+
+```powershell
+python tests/check.py --assessment --build $build --out $out --grids $grids --city $city --edges $edges --tracks $tracks --originals $samples --tower $tower --climate $climate
+if ($LASTEXITCODE) { throw "Assessment failed" }
+python -m pip install matplotlib
+python delivery/figures.py --build $build --results $out --output evidence
+if ($LASTEXITCODE) { throw "Evidence rendering failed" }
+```
+
+The test records hashes for the input files it uses. The figure script checks the source model's dimensions against the downstream points, renders the Eiffel model and plots recovered field values. The new root layer for the Eiffel camera explicitly carries the stage's unit and up axis. A sublayer cannot supply those root settings.
+
+To refresh the figures, capture the viewer's main element in its initial, top, shifted top and map-only states at 1280 × 860 with device scale 1.25. Preserve attribution. Copy the two Storm PNGs and results.json to evidence alongside those four images. Review the numbers and revise README.md. Its sections supply the slide titles, captions, paragraphs and tables. The deck builder checks the evidence against the text and rejects incomplete runs. Reconcile changes in the proof and the wording before updating the checks. The optional authoring script uses Node, @oai/artifact-tool and the Presentations skill. Set RUNTIME_NODE_MODULES to the runtime modules directory, DECK_SKILL to the skill root and DECK_PYTHON to its Python interpreter with PyMuPDF. Run `node --check delivery/deck.mjs` and then `node delivery/deck.mjs`. The outputs are `delivery/output/Geospatial-assessment.pptx` and `delivery/output/Geospatial-assessment.pdf`. Inspect the renders before publishing. Existing slides and the example itself need none of those presentation tools.
