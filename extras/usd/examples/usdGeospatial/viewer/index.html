@@ -1,0 +1,350 @@
+<!-- Copyright 2026 NVIDIA Corporation. Licensed under LICENSE.txt at https://openusd.org/license. -->
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Utrecht Centraal · 3D placement</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #162e41;
+      font:
+        15px "Segoe UI",
+        Arial,
+        sans-serif;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #fafbfc;
+    }
+    header,
+    footer,
+    nav,
+    label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header,
+    footer {
+      padding: 14px 22px;
+      justify-content: space-between;
+      z-index: 1;
+      background: #fff;
+    }
+    h1 {
+      font-size: 24px;
+      letter-spacing: -0.6px;
+      margin: 0 0 4px;
+    }
+    small,
+    footer {
+      font-size: 14px;
+    }
+    small {
+      color: #466478;
+    }
+    button {
+      background: #fff;
+      color: inherit;
+      font:
+        600 15px "Segoe UI",
+        Arial;
+      padding: 7px 14px;
+      cursor: pointer;
+      border: 1px solid #bbcdd5;
+      border-radius: 6px;
+    }
+    button.on {
+      background: #143a50;
+      border-color: #143a50;
+      color: white;
+    }
+    input {
+      accent-color: #156176;
+    }
+    main {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      cursor: move;
+      touch-action: none;
+      background: #edece9;
+    }
+    #tiles {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: 0 0;
+      filter: grayscale(0.65) saturate(0.75);
+      opacity: 0.78;
+    }
+    img {
+      position: absolute;
+      width: 256px;
+      height: 256px;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    a {
+      color: #135671;
+    }
+    aside {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 6px 10px;
+      background: #fff;
+      font-size: 13px;
+    }
+    #err {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      padding: 12px;
+      background: #fff5b8;
+    }
+    @media (max-width: 800px) {
+      header,
+      footer {
+        padding: 9px;
+        gap: 6px;
+      }
+      nav {
+        gap: 5px;
+      }
+      footer span {
+        display: none;
+      }
+      button {
+        padding: 5px 9px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <h1>Utrecht Centraal &nbsp;·&nbsp; Hydra placement</h1>
+      <small>OpenUSD scene index results over OpenStreetMap</small>
+    </div>
+    <nav>
+      <label><input id="east" type="checkbox" /> Move 20 m east</label
+      ><button id="map">Map only</button><button id="plan">Top view</button
+      ><button id="tilt" class="on">3D view</button
+      ><button id="minus" aria-label="Zoom out">−</button
+      ><button id="plus" aria-label="Zoom in">+</button
+      ><button id="reset">Reset</button>
+    </nav>
+  </header>
+  <main>
+    <div id="tiles"></div>
+    <canvas></canvas>
+    <div hidden id="err"></div>
+    <aside>
+      <a href="https://docs.3dbag.nl/en/copyright/"
+        >© 3DBAG by tudelft3d and 3DGI</a
+      >
+      ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      &nbsp; | &nbsp;
+      <a href="https://www.openstreetmap.org/copyright"
+        >© OpenStreetMap contributors</a
+      >
+    </aside>
+  </main>
+  <footer>
+    <span
+      >Orange roofs and blue walls. Height above the Dutch NAP reference, with a
+      flat map at zero.</span
+    ><a href="https://docs.3dbag.nl/en/">3DBAG source</a>
+  </footer>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      main = document.querySelector("main"),
+      canvas = document.querySelector("canvas");
+    const error = (msg) => {
+      $("err").hidden = false;
+      $("err").textContent = msg;
+    };
+    let mode = "tilt",
+      zoom = 17,
+      drag,
+      dx = 0,
+      dy = 0,
+      count = 0;
+    const lat = (52.0896 * Math.PI) / 180,
+      lon = 5.10975;
+    const gl = canvas.getContext("webgl", { antialias: true, alpha: true });
+    function setup(data) {
+      if (!gl) {
+        error("WebGL unavailable. Try a browser with hardware acceleration.");
+        return;
+      }
+      const program = gl.createProgram();
+      function sh(t, src) {
+        const s = gl.createShader(t);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+          throw Error(gl.getShaderInfoLog(s));
+        gl.attachShader(program, s);
+      }
+      sh(
+        gl.VERTEX_SHADER,
+        "attribute vec3 p,c; varying vec3 color; uniform vec2 offset,scale,cs;void main(){vec3 v=p+vec3(offset,0.);color=c;gl_Position=vec4(v.x*scale.x,(v.y*cs.x+v.z*cs.y)*scale.y,(v.y*cs.y-v.z*cs.x)/20000.,1.);}",
+      );
+      sh(
+        gl.FRAGMENT_SHADER,
+        "precision mediump float;varying vec3 color;void main(){gl_FragColor=vec4(color,1.);}",
+      );
+      gl.linkProgram(program);
+      gl.useProgram(program);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      for (let [attr, off] of [
+        ["p", 0],
+        ["c", 12],
+      ]) {
+        let i = gl.getAttribLocation(program, attr);
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, off);
+      }
+      count = data.byteLength / 24;
+      gl.enable(gl.DEPTH_TEST);
+    }
+    function draw() {
+      const w = main.clientWidth,
+        h = main.clientHeight,
+        n = 256 * 2 ** zoom,
+        ppm = n / (40075016.68557849 * Math.cos(lat)),
+        angle = mode === "tilt" ? Math.PI * 0.28 : 0,
+        c = Math.cos(angle),
+        s = Math.sin(angle);
+      let left = (n * (lon + 180)) / 360 + dx * ppm,
+        top = (n * (1 - Math.asinh(Math.tan(lat)) / Math.PI)) / 2 - dy * ppm;
+      const keep = new Set();
+      $("tiles").style.transform = "scaleY(" + c + ")";
+      for (
+        let i = Math.floor((left - w / 2) / 256);
+        i * 256 < left + w / 2;
+        i++
+      )
+        for (
+          let j = Math.floor((top - h / 2 / c) / 256);
+          j * 256 < top + h / 2 / c;
+          j++
+        ) {
+          let id = "t" + zoom + "-" + i + "-" + j,
+            im = $(id);
+          keep.add(id);
+          if (!im) {
+            im = new Image();
+            im.id = id;
+            im.onerror = () =>
+              error("Map tiles unavailable. Check your connection.");
+            im.src =
+              "https://tile.openstreetmap.org/" +
+              zoom +
+              "/" +
+              i +
+              "/" +
+              j +
+              ".png";
+            $("tiles").append(im);
+          }
+          im.style.left = i * 256 - left + "px";
+          im.style.top = j * 256 - top + "px";
+        }
+      for (let im of [...$("tiles").children])
+        if (!keep.has(im.id)) im.remove();
+      if (!gl || !count) return;
+      const ratio = Math.min(2, devicePixelRatio);
+      canvas.width = w * ratio;
+      canvas.height = h * ratio;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      function uniform(key, x, y) {
+        gl.uniform2f(
+          gl.getUniformLocation(gl.getParameter(gl.CURRENT_PROGRAM), key),
+          x,
+          y,
+        );
+      }
+      uniform("offset", -dx, -dy);
+      uniform("scale", (2 * ppm) / w, (2 * ppm) / h);
+      uniform("cs", c, s);
+      if (mode !== "map") gl.drawArrays(gl.TRIANGLES, 0, count);
+    }
+    function choose(k) {
+      mode = k;
+      for (let x of ["map", "plan", "tilt"])
+        $(x).classList.toggle("on", x === k);
+      draw();
+    }
+    for (let m of ["map", "plan", "tilt"]) $(m).onclick = () => choose(m);
+    $("reset").onclick = () => {
+      zoom = 17;
+      dx = dy = 0;
+      choose("tilt");
+    };
+    $("plus").onclick = () => {
+      zoom = Math.min(19, zoom + 1);
+      draw();
+    };
+    $("minus").onclick = () => {
+      zoom = Math.max(15, zoom - 1);
+      draw();
+    };
+    main.onpointerdown = (e) => {
+      if (e.target.closest("aside")) return;
+      main.setPointerCapture(e.pointerId);
+      drag = [dx, dy, e.clientX, e.clientY];
+    };
+    main.onlostpointercapture = () => (drag = null);
+    main.onpointermove = (e) => {
+      if (!drag) return;
+      let scale = (40075016.68557849 * Math.cos(lat)) / (256 * 2 ** zoom);
+      dx = drag[0] - (e.clientX - drag[2]) * scale;
+      dy =
+        drag[1] +
+        ((e.clientY - drag[3]) * scale) /
+          (mode === "tilt" ? Math.cos(Math.PI * 0.28) : 1);
+      draw();
+    };
+    if (location.protocol === "file:")
+      error("Start view.py to open this viewer on localhost.");
+    else
+      Promise.all(
+        ["original", "shifted"].map(async (name) => {
+          const r = await fetch(name + ".bin");
+          if (!r.ok) throw Error("Run the Utrecht assessment first.");
+          return r.arrayBuffer();
+        }),
+      )
+        .then(([before, after]) => {
+          setup(before);
+          $("east").onchange = () => {
+            gl.bufferData(
+              gl.ARRAY_BUFFER,
+              $("east").checked ? after : before,
+              gl.STATIC_DRAW,
+            );
+            draw();
+          };
+          draw();
+          window.onresize = draw;
+        })
+        .catch((e) => error(e.message));
+  </script>
+</html>
